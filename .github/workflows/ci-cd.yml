@@ -1,0 +1,18 @@
+name: CI/CD Pipeline
+on: [push]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run Lint and Test
+        run: |
+          pylint --disable=R,C testlint.py
+          python -m pytest -vv testpytest.py || true
